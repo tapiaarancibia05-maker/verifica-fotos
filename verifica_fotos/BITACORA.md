@@ -90,6 +90,32 @@ Comando: `python -m pytest tests/test_integracion.py -v -s`
 
 ---
 
+## 2026-07-14 — Respaldo en GitHub
+
+### Qué se hizo
+- Inicializado git en `red-neuronal/` con `.gitignore` (venv, db, faiss, datasets, caches).
+- Commit inicial del core, tests, docs y reglas Cursor.
+- Creado repo **privado** en GitHub y push a `main`.
+
+### URL
+https://github.com/critapiaa-beep/verifica-fotos
+
+### Cómo respaldar de nuevo
+```powershell
+cd C:\Users\tapia\Documentos\red-neuronal
+git add -A
+git commit -m "descripcion del cambio"
+git push
+```
+
+### Actualizado también
+- [x] PROMPT_MAESTRO.md (sección 14)
+
+### Pendiente
+- GUI y siguientes pasos del plan (sin cambio).
+
+---
+
 ## Plantilla para nuevas entradas
 
 ```markdown

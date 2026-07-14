@@ -195,3 +195,10 @@ python -m pytest tests/test_integracion.py -v -s
 2. ¿Migrar a Python 3.12 antes de GUI/PyInstaller?
 3. ¿`sólo_cnn` cuenta como match positivo en operación real?
 4. ¿Priorizar GUI o más hardening + unitarios del pipeline?
+
+## 14. Respaldo GitHub
+
+- Repo **privado**: https://github.com/critapiaa-beep/verifica-fotos
+- Rama: `main`
+- Local: `c:\Users\tapia\Documentos\red-neuronal` (incluye `verifica_fotos/`)
+- Para respaldar cambios: `git add -A && git commit -m "..." && git push`
