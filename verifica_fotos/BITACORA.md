@@ -116,6 +116,20 @@ git push
 
 ---
 
+## 2026-07-14 — Checkpoint: guardar y pausar
+
+### Qué se hizo
+- Confirmado repo al día con `origin/main`.
+- Renombrado borrador `Untitled` → `HANDOFF.md` (resumen para segunda opinión).
+- Push de checkpoint antes de pausar sesión.
+
+### Pendiente al retomar
+- GUI CustomTkinter (pasos 7–10 del prompt maestro).
+- Unitarios índice + comparador.
+- Validar umbrales con fotos reales.
+
+---
+
 ## Plantilla para nuevas entradas
 
 ```markdown

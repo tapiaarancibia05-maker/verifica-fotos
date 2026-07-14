@@ -202,3 +202,4 @@ python -m pytest tests/test_integracion.py -v -s
 - Rama: `main`
 - Local: `c:\Users\tapia\Documentos\red-neuronal` (incluye `verifica_fotos/`)
 - Para respaldar cambios: `git add -A && git commit -m "..." && git push`
+- Resumen de handoff: [`HANDOFF.md`](HANDOFF.md)
