@@ -1,0 +1,14 @@
+---
+description: Mantener PROMPT_MAESTRO.md y BITACORA.md actualizados en cada cambio
+alwaysApply: true
+---
+
+# Documentación viva — Verifica Fotos
+
+En **cada** cambio relevante del proyecto `verifica_fotos/`:
+
+1. Actualizar [`PROMPT_MAESTRO.md`](PROMPT_MAESTRO.md): estado del plan, stack, decisiones, pendientes.
+2. Añadir entrada en [`BITACORA.md`](BITACORA.md) con fecha, qué se hizo, decisiones, tests y archivos tocados.
+3. Si cambia el flujo de uso, reflejarlo también en `README.md`.
+
+No dar por cerrada una tarea sin dejar rastro en esos dos documentos.

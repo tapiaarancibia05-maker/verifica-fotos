@@ -1,0 +1,197 @@
+# Prompt maestro — Verifica Fotos (híbrido pHash + CLIP)
+
+> Documento vivo. Actualizar en **cada cambio** junto con `BITACORA.md`.
+> Última actualización: 2026-07-14
+
+---
+
+## 1. Contexto y problema
+
+Técnico de campo en telecomunicaciones. Recibe fotos de reportes de instalación y mantenimiento y debe detectar **fotos recicladas**, en especial **recapturas de pantalla** (foto de otro celular mostrando la original).
+
+Escenario típico: el técnico fotografía la pantalla de un compañero que tiene abierta una foto antigua del OT.
+
+## 2. Objetivo del producto
+
+Aplicación de **escritorio** en Python (sin web) con:
+
+1. Base SQLite: pHash, SHA-256, embedding CLIP (512 dims), thumbnail, EXIF.
+2. Pipeline híbrido: pHash (filtro) → CLIP + FAISS (confirmación).
+3. GUI CustomTkinter con scores duales y razón del match.
+4. Gestión de base y exportación de reportes CSV.
+5. Empaquetado con PyInstaller.
+
+## 3. Stack (versiones actuales)
+
+| Paquete | Versión | Notas |
+|---------|---------|--------|
+| customtkinter | 5.2.2 | GUI |
+| tkinterdnd2 | 0.4.2 | Drag & drop |
+| Pillow | 12.3.0 | Imágenes |
+| ImageHash | 4.3.2 | pHash |
+| pillow-heif | 1.4.0 | HEIC |
+| piexif | 1.1.3 | EXIF |
+| numpy | 2.5.1 | Vectores |
+| faiss-cpu | 1.12.0 | Búsqueda vectorial |
+| torch | 2.9.0+cpu | Deep learning CPU |
+| torchvision | 0.24.0 | |
+| open-clip-torch | 2.32.0 | CLIP ViT-B/32 |
+| pyinstaller | 6.14.2 | Empaquetado |
+| pytest | 8.4.1 | Tests |
+
+**Hardware objetivo:** ThinkPad T14s Gen 4 — i7-1365U, 32 GB RAM, Iris Xe (**sin CUDA**). Dispositivo default: CPU/`auto`.
+
+**Python:** el entorno actual usa **3.14**. Recomendado a medio plazo: **3.12** en venv para mejor compatibilidad PyInstaller/torch.
+
+## 4. Estructura del proyecto
+
+```
+verifica_fotos/
+├── main.py                      # Entry (stub hasta GUI)
+├── requirements.txt
+├── README.md
+├── PROMPT_MAESTRO.md            # Este documento
+├── BITACORA.md                  # Historial de trabajo
+├── pytest.ini
+├── core/
+│   ├── modelos.py               # Dataclasses y constantes
+│   ├── db.py                    # SQLite schema + CRUD
+│   ├── hasher.py                # pHash, SHA256, EXIF, thumbnail
+│   ├── embedder.py              # CLIP lazy singleton
+│   ├── indice_vectorial.py      # FAISS wrapper
+│   ├── comparador.py            # Pipeline híbrido + veredictos
+│   └── indexador.py             # Indexar carpetas en batch
+├── ui/                          # PENDIENTE
+│   ├── app.py
+│   ├── tab_base.py
+│   ├── tab_verificar.py
+│   ├── tab_configuracion.py
+│   └── widgets/
+└── tests/
+    ├── test_db.py
+    ├── test_hasher.py
+    ├── test_embedder.py
+    ├── test_integracion.py
+    └── dataset/generar_dataset.py
+```
+
+## 5. Modelo de datos (SQLite)
+
+Tablas: `fotos`, `verificaciones`, `configuracion`.
+
+- BD default: `~/.verifica_fotos/base.db`
+- Índice FAISS: `indice.faiss` junto a la BD
+- Embedding: `BLOB` float32 512 dims; modelo id `open_clip:ViT-B-32:openai`
+- UNIQUE en `hash_sha256`
+
+Config esperada: `umbral_phash`, `umbral_coseno`, `umbral_phash_amplio`, `modo_verificacion` (`solo_phash`|`hibrido`), `top_k_candidatos`, `dispositivo`, `batch_size`, `tema`.
+
+## 6. Pipeline híbrido (regla de oro)
+
+```
+Foto sospechosa
+  → pHash
+  → candidatos Hamming ≤ umbral_phash_amplio (18)
+  → si vacío: búsqueda CLIP global (no descartar)
+  → embedding CLIP + FAISS top-K
+  → combinar scores + margen (1º vs 2º coseno)
+  → guardar en verificaciones
+```
+
+### Reglas de veredicto (aprox., configurable)
+
+| Condición | Veredicto |
+|-----------|-----------|
+| pHash ≤ 5 y cos ≥ ~0.95 | `idéntica` |
+| pHash ≤ umbral y cos ≥ umbral_coseno (+ margen si aplica) | `sospechosa` |
+| pHash > umbral y cos ≥ ~0.90 (+ margen) | `sospechosa_cnn` |
+| pHash ≤ umbral y cos bajo | `falso_positivo` |
+| pHash lejos y cos ≥ umbral_solo_cnn (+ margen) | `sólo_cnn` |
+| resto | `original` |
+
+**Margen CLIP:** si el 1º y 2º candidato están muy cerca, no afirmar match “temático” (útil en dataset sintético; validar con fotos reales).
+
+**Fallback:** sin CLIP → modo `solo_phash`.
+
+## 7. Criterios de aceptación
+
+1. `pip install -r requirements.txt` y app arranca.
+2. Indexar N fotos → cada una con pHash + SHA256 + embedding + thumbnail.
+3. Recaptura leve → `sospechosa` con razón clara.
+4. Foto nueva → `original`.
+5. Falso positivo típico de pHash → CLIP descarta → `falso_positivo`.
+6. Fallback solo pHash sin CLIP.
+7. FAISS persiste y se recarga.
+8. Tests unitarios + integración.
+9. PyInstaller produce `.exe` usable.
+
+### Metas integración (dataset sintético)
+
+- Recall recapturas ≥ **85%**
+- Precisión ≥ **90%**
+- Tasa FP ≤ **10%**
+
+**Último resultado (2026-07-14):** recall 91.7%, precisión 100%, FP 0%.
+
+## 8. Dataset de prueba
+
+`tests/dataset/generar_dataset.py` genera:
+
+- `archivo_base/` — 18 fotos (sello de identidad OT)
+- `fotos_a_verificar/recapturas/` — 8 (deben matchear)
+- `recapturas_extremas/` — 4 (difíciles)
+- `originales_nuevas/` — 6 distractores (NO matchear)
+- `casos_ambiguos/` — 5 misma temática + overlay (NO matchear)
+- `ground_truth.csv`
+
+```bash
+python tests/dataset/generar_dataset.py --salida ./dataset_prueba
+python -m pytest tests/test_integracion.py -v -s
+```
+
+## 9. Convenciones de código
+
+- Comentarios y nombres en **español** (excepto términos técnicos: hash, thumbnail, embedding, batch).
+- Type hints en APIs públicas.
+- Operaciones bloqueantes en hilos (`ThreadPoolExecutor`) cuando haya GUI.
+- Sin deps extra sin justificar.
+- **Cada cambio relevante actualiza `PROMPT_MAESTRO.md` y `BITACORA.md`.**
+
+## 10. Plan de trabajo (pasos)
+
+| # | Paso | Estado |
+|---|------|--------|
+| 1 | requirements + estructura | HECHO |
+| 2 | modelos + db + tests | HECHO |
+| 3 | hasher + tests | HECHO |
+| 4 | embedder + tests mock | HECHO |
+| 5 | indice_vectorial | HECHO (unitarios formales pendientes) |
+| 6 | comparador + reglas | HECHO (unitarios formales pendientes) |
+| 6b | indexador + test integración | HECHO |
+| 7 | UI stub 3 tabs | PENDIENTE |
+| 8 | Tab Base | PENDIENTE |
+| 9 | Tab Verificar | PENDIENTE |
+| 10 | Tab Configuración | PENDIENTE |
+| 11 | PyInstaller + docs | PENDIENTE |
+
+## 11. UX previstas (GUI)
+
+- Modo oscuro por defecto.
+- Primer uso: ofrecer descarga CLIP (~150 MB).
+- Barra estado: fotos en base | modelo CLIP | modo.
+- Bordes por severidad: rojo idéntica, naranja sospechosa, amarillo sólo_*, verde original.
+- Drag & drop en Verificar.
+
+## 12. Rendimiento objetivo
+
+- Indexar 500 fotos CPU < 5 min
+- Verificar 1 foto vs 10K < 3 s CPU
+- Arranque sin CLIP < 2 s
+- RAM reposo < 300 MB; con CLIP < 1 GB
+
+## 13. Preguntas abiertas
+
+1. ¿Margen CLIP y umbrales generalizan a fotos reales de campo?
+2. ¿Migrar a Python 3.12 antes de GUI/PyInstaller?
+3. ¿`sólo_cnn` cuenta como match positivo en operación real?
+4. ¿Priorizar GUI o más hardening + unitarios del pipeline?
