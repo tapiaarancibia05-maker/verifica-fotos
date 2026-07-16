@@ -200,9 +200,10 @@ python -m pytest tests/test_integracion.py -v -s
 | 3 | hasher + tests | HECHO |
 | 4 | embedder + tests mock | HECHO |
 | 5 | indice_vectorial | HECHO (unitarios formales pendientes) |
-| 6 | comparador + reglas | HECHO (unitarios formales pendientes) |
+| 6 | comparador + reglas | HECHO + unitarios 3 escenarios |
 | 6b | indexador + test integración | HECHO |
 | 6c | bench_real.py (fotos campo) | HECHO (herramienta; datos reales pendientes) |
+| 6d | Bloque 3 higiene + tests comparador | HECHO |
 | 7 | UI stub 3 tabs | PENDIENTE |
 | 8 | Tab Base | PENDIENTE |
 | 9 | Tab Verificar | PENDIENTE |

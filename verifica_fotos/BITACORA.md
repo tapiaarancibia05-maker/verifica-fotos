@@ -14,6 +14,29 @@ Formato por entrada:
 
 ---
 
+## 2026-07-15 — Bloque 3: higiene + tests comparador + bench listo
+
+### Qué se hizo
+1. **Higiene:** `.gitignore` ampliado (`_tmp_*`, artefactos, caches, coverage). Sin carpetas temporales. Commit local (sin push).
+2. **bench_real.py:** `--help` OK; smoke 5+3+2 exit 0 con CSV/métricas/histograma 1400×500; temps borrados. Firmas ya adaptadas a APIs reales.
+3. **tests/test_comparador.py:** 3 escenarios con embedder mock — sospechosa / falso_positivo / original. **3 passed en 0.60 s**.
+
+### Deuda técnica (NO refactorizado — para bloque 4)
+- En `comparador._combinar_scores` hay umbrales hardcodeados (0.95 idéntica, 0.90 CNN, márgenes 0.03/0.04, `umbral_fp`) que no viven en `CONFIG_DEFAULTS` / tab Configuración.
+- Unitarios formales de `indice_vectorial` siguen pendientes.
+
+### Tests
+- `python -m pytest tests/test_comparador.py -v` → 3 passed < 1 s
+
+### Archivos tocados
+- `.gitignore`, `tests/test_comparador.py`, `PROMPT_MAESTRO.md`, `BITACORA.md`
+
+### Pendiente usuario
+- Correr `python bench_real.py --datos ./bench_real` con fotos reales.
+- Revisar commits locales y hacer **push** cuando corresponda.
+
+---
+
 ## 2026-07-15 — Origen de negocio: Informe Auditoría Terreno TOA/TIGO
 
 ### Qué se hizo
