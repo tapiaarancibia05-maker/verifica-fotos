@@ -97,6 +97,43 @@ Criterios assert del test: recall ≥ 85 %, precisión ≥ 90 %, FP ≤ 10 %.
 python -m pytest tests/test_db.py tests/test_hasher.py tests/test_embedder.py -v
 ```
 
+## Bench con fotos reales
+
+Herramienta operativa (`bench_real.py`) para validar si los umbrales calibrados
+con el dataset sintético **generalizan a fotos de campo**. No es un test de
+pytest: se corre a mano cuando tengas un set real.
+
+### Estructura de carpetas
+
+```
+bench_real/
+├── archivo_base/         # ~15 originales a indexar
+├── recapturas/           # ~10 recapturas (deben dar match)
+└── originales_nuevas/    # ~5 fotos genuinas nuevas (NO deben dar match)
+```
+
+`bench_real/` es **local** (fotos reales): no va al repo (está en `.gitignore`).
+
+### Comando
+
+```bash
+# Opcional para histograma:
+pip install matplotlib
+
+python bench_real.py --datos ./bench_real
+```
+
+### Salidas
+
+| Archivo | Contenido |
+|---------|-----------|
+| `resultados.csv` | Fila por foto (veredicto, pHash, coseno, match) |
+| `metricas.txt` | Recall / precisión / tasa FP |
+| `histograma.png` | Distribuciones pHash y CLIP (si hay matplotlib) |
+
+La BD e índice del bench viven en `bench_real/.bench_workdir/` y no tocan la
+base de producción (`~/.verifica_fotos/`).
+
 ## Licencia
 
 Uso interno / técnico de campo.

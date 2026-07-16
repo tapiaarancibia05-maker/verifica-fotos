@@ -1,25 +1,26 @@
-# GUI
-customtkinter==5.2.2
-tkinterdnd2==0.4.2
-
-# Imágenes / hashes / EXIF
-# Nota: pines compatibles con Python 3.12–3.14 (wheels).
-# Recomendado: Python 3.12 para torch/faiss estables.
-Pillow==12.3.0
-ImageHash==4.3.2
-pillow-heif==1.4.0
+# ── Imagen y hashing ───────────────────────────────────────
+Pillow==11.0.0
+imagehash==4.3.1
 piexif==1.1.3
+pillow-heif==0.20.0
 
-# Numérico / vectores
-numpy==2.5.1
-faiss-cpu==1.12.0
+# ── Deep learning (CPU-only) ───────────────────────────────
+# Ver Paso 8 para instalación de torch — NO instalar desde este archivo
+# torch y torchvision se instalan aparte con el índice CPU
+open-clip-torch==2.30.0
 
-# Deep learning (CLIP) — CPU por defecto
-# Python 3.14: wheels desde torch>=2.9. Preferible: Python 3.12.
-torch==2.9.0
-torchvision==0.24.0
-open-clip-torch==2.32.0
+# ── Búsqueda vectorial ─────────────────────────────────────
+faiss-cpu==1.9.0
+numpy==1.26.4
 
-# Empaquetado / tests
-pyinstaller==6.14.2
-pytest==8.4.1
+# ── GUI ────────────────────────────────────────────────────
+customtkinter==5.2.2
+darkdetect==0.8.0
+
+# ── Testing ────────────────────────────────────────────────
+pytest==8.3.4
+pytest-cov==6.0.0
+
+# ── Opcional (solo para bench_real.py) ────────────────────
+# En Python 3.12: matplotlib==3.9.2. En 3.14 puede hacer falta una versión más nueva (wheel).
+matplotlib==3.9.2

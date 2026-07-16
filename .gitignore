@@ -19,7 +19,14 @@ build/
 *.db
 *.faiss
 dataset_prueba/
+bench_real/
+bench_smoke/
+_tmp_dataset_smoke/
+**/bench_smoke/
+**/bench_real/
+**/_tmp_dataset_smoke/
 ~/.verifica_fotos/
+verifica_fotos/.venv/
 
 # Empaquetado
 *.spec

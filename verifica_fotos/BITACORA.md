@@ -14,6 +14,66 @@ Formato por entrada:
 
 ---
 
+## 2026-07-15 — Respaldo GitHub (checkpoint post-bench)
+
+### Qué se hizo
+- Commit + push de `bench_real.py`, requirements canónico, docs y gitignore.
+- Incluye `requirements.lock.txt`, backup pins 3.14 y `resultado_tests.txt` (13 passed en 3.12).
+
+### Repo
+https://github.com/critapiaa-beep/verifica-fotos
+
+---
+
+## 2026-07-15 — bench_real.py (validación con fotos reales)
+
+### Qué se hizo
+- Añadido `bench_real.py` en la raíz del proyecto (herramienta operativa, no pytest).
+- Adaptado a APIs reales del core (ver abajo); **core no modificado**.
+- `.gitignore`: `bench_real/`, `bench_smoke/`.
+- README: sección "Bench con fotos reales".
+- `requirements.txt`: matplotlib opcional.
+
+### Ajustes de firmas (script vs prompt original)
+| Esperado en el prompt | Real en el core | Uso en bench |
+|-----------------------|-----------------|--------------|
+| `db.crear_conexion` / `crear_schema` | `BaseDatos(ruta)` | `bd = BaseDatos(...)` |
+| `db.obtener_foto_por_id` | `bd.obtener_foto(id)` | igual |
+| `indexar_carpeta(..., conn, ...)` | `indexar_carpeta(..., bd: BaseDatos, ...)` | con `bd` |
+| `comparador.verificar_foto` → tupla | `Comparador.verificar` → `ResultadoVerificacion` | dataclass |
+| conteo manual de veredictos | `es_match_positivo(...)` | helper existente |
+
+### Smoke test
+- `python bench_real.py --help` OK.
+- `bench_smoke/` (5+3+2 sintéticas): exit 0; generó `resultados.csv`, `metricas.txt`, `histograma.png` (1400×500).
+- Carpetas temporales eliminadas.
+
+### Archivos tocados
+- `bench_real.py`, `.gitignore`, `requirements.txt`, `README.md`, `PROMPT_MAESTRO.md`, `BITACORA.md`
+
+### Pendiente
+- Correr con set real de campo (`./bench_real` con ~30 fotos).
+
+---
+
+## 2026-07-15 — requirements.txt canónico (pins estables)
+
+### Qué se hizo
+- Sobrescrito `verifica_fotos/requirements.txt` con pins acordados (imagen, open-clip, faiss, GUI, tests).
+- **torch/torchvision fuera** del archivo: se instalan aparte con índice CPU (Paso 8).
+- Añadidos `darkdetect==0.8.0` y `pytest-cov==6.0.0`; quitados tkinterdnd2/pyinstaller del requirements actual.
+
+### Decisiones
+- Pins orientados a entorno estable (p. ej. Python 3.12), no a los wheels ad-hoc de 3.14 usados en la sesión anterior.
+
+### Archivos tocados
+- `requirements.txt`, `PROMPT_MAESTRO.md` (§3), `BITACORA.md`
+
+### Pendiente
+- Instalar deps en venv 3.12 + Paso 8 (torch CPU) cuando se retome.
+
+---
+
 ## 2026-07-14 — Inicio del proyecto y core híbrido
 
 ### Contexto

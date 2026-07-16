@@ -1,7 +1,7 @@
 # Prompt maestro — Verifica Fotos (híbrido pHash + CLIP)
 
 > Documento vivo. Actualizar en **cada cambio** junto con `BITACORA.md`.
-> Última actualización: 2026-07-14
+> Última actualización: 2026-07-15
 
 ---
 
@@ -23,31 +23,33 @@ Aplicación de **escritorio** en Python (sin web) con:
 
 ## 3. Stack (versiones actuales)
 
+Fuente de verdad: `requirements.txt` (2026-07-15).
+
 | Paquete | Versión | Notas |
 |---------|---------|--------|
-| customtkinter | 5.2.2 | GUI |
-| tkinterdnd2 | 0.4.2 | Drag & drop |
-| Pillow | 12.3.0 | Imágenes |
-| ImageHash | 4.3.2 | pHash |
-| pillow-heif | 1.4.0 | HEIC |
+| Pillow | 11.0.0 | Imágenes |
+| imagehash | 4.3.1 | pHash |
 | piexif | 1.1.3 | EXIF |
-| numpy | 2.5.1 | Vectores |
-| faiss-cpu | 1.12.0 | Búsqueda vectorial |
-| torch | 2.9.0+cpu | Deep learning CPU |
-| torchvision | 0.24.0 | |
-| open-clip-torch | 2.32.0 | CLIP ViT-B/32 |
-| pyinstaller | 6.14.2 | Empaquetado |
-| pytest | 8.4.1 | Tests |
+| pillow-heif | 0.20.0 | HEIC |
+| open-clip-torch | 2.30.0 | CLIP ViT-B/32 |
+| faiss-cpu | 1.9.0 | Búsqueda vectorial |
+| numpy | 1.26.4 | Vectores |
+| customtkinter | 5.2.2 | GUI |
+| darkdetect | 0.8.0 | Tema sistema |
+| pytest | 8.3.4 | Tests |
+| pytest-cov | 6.0.0 | Cobertura |
+| torch / torchvision | (aparte) | **No** van en requirements.txt; instalar con índice CPU (Paso 8) |
 
 **Hardware objetivo:** ThinkPad T14s Gen 4 — i7-1365U, 32 GB RAM, Iris Xe (**sin CUDA**). Dispositivo default: CPU/`auto`.
 
-**Python:** el entorno actual usa **3.14**. Recomendado a medio plazo: **3.12** en venv para mejor compatibilidad PyInstaller/torch.
+**Python:** preferir **3.12** en venv (pins `numpy==1.26.4` / `faiss-cpu==1.9.0` no encajan bien en 3.14).
 
 ## 4. Estructura del proyecto
 
 ```
 verifica_fotos/
 ├── main.py                      # Entry (stub hasta GUI)
+├── bench_real.py                # Bench fotos reales (operativo)
 ├── requirements.txt
 ├── README.md
 ├── PROMPT_MAESTRO.md            # Este documento
