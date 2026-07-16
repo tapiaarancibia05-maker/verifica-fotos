@@ -14,6 +14,20 @@ Formato por entrada:
 
 ---
 
+## 2026-07-16 — Carpetas bench_real listas para fotos de campo
+
+### Qué se hizo
+- Creadas carpetas locales (gitignored) para el bench real:
+  - `verifica_fotos/bench_real/archivo_base/`
+  - `verifica_fotos/bench_real/recapturas/`
+  - `verifica_fotos/bench_real/originales_nuevas/`
+- Pendiente del usuario: copiar ~15 / ~10 / ~5 fotos y correr `python bench_real.py --datos ./bench_real`.
+
+### Nota
+Las fotos **no** se versionan (`.gitignore`: `**/bench_real/`).
+
+---
+
 ## 2026-07-15 — Convención "Guarda todo"
 
 ### Qué se hizo

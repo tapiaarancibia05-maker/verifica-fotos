@@ -1,7 +1,7 @@
 # Prompt maestro — Verifica Fotos (híbrido pHash + CLIP)
 
 > Documento vivo. Actualizar en **cada cambio** junto con `BITACORA.md`.
-> Última actualización: 2026-07-15 (commit `dc27a26`)
+> Última actualización: 2026-07-16 (carpetas `bench_real/` listas)
 
 ---
 
@@ -236,9 +236,10 @@ python -m pytest tests/test_integracion.py -v -s
 
 - Repo **privado**: https://github.com/critapiaa-beep/verifica-fotos
 - Rama: `main`
-- Último checkpoint: `dc27a26` (bench_real + requirements 3.12 + docs)
+- Último checkpoint: `cfb348b` + docs bench_real 2026-07-16
 - Local: `c:\Users\tapia\Documentos\red-neuronal` (incluye `verifica_fotos/`)
-- Para respaldar: `git add -A && git commit -m "..." && git push`
+- Datos de campo: `verifica_fotos/bench_real/{archivo_base,recapturas,originales_nuevas}/` (local, no en repo)
+- Para respaldar: comando usuario **"Guarda todo"** → docs + commit + push
 - Resumen de handoff: [`HANDOFF.md`](HANDOFF.md)
 
 ## 15. Documentación viva (obligatorio)
