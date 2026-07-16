@@ -21,7 +21,11 @@ Formato por entrada:
 - Incluye `requirements.lock.txt`, backup pins 3.14 y `resultado_tests.txt` (13 passed en 3.12).
 
 ### Repo
-https://github.com/critapiaa-beep/verifica-fotos
+https://github.com/critapiaa-beep/verifica-fotos  
+Commit: `dc27a26`
+
+### Actualizado también
+- [x] PROMPT_MAESTRO.md (§10 paso 6c, §14–15)
 
 ---
 

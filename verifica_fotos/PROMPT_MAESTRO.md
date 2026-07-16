@@ -1,7 +1,7 @@
 # Prompt maestro — Verifica Fotos (híbrido pHash + CLIP)
 
 > Documento vivo. Actualizar en **cada cambio** junto con `BITACORA.md`.
-> Última actualización: 2026-07-15
+> Última actualización: 2026-07-15 (commit `dc27a26`)
 
 ---
 
@@ -170,6 +170,7 @@ python -m pytest tests/test_integracion.py -v -s
 | 5 | indice_vectorial | HECHO (unitarios formales pendientes) |
 | 6 | comparador + reglas | HECHO (unitarios formales pendientes) |
 | 6b | indexador + test integración | HECHO |
+| 6c | bench_real.py (fotos campo) | HECHO (herramienta; datos reales pendientes) |
 | 7 | UI stub 3 tabs | PENDIENTE |
 | 8 | Tab Base | PENDIENTE |
 | 9 | Tab Verificar | PENDIENTE |
@@ -193,8 +194,8 @@ python -m pytest tests/test_integracion.py -v -s
 
 ## 13. Preguntas abiertas
 
-1. ¿Margen CLIP y umbrales generalizan a fotos reales de campo?
-2. ¿Migrar a Python 3.12 antes de GUI/PyInstaller?
+1. ¿Margen CLIP y umbrales generalizan a fotos reales de campo? → **pendiente bench con set real**.
+2. Python 3.12 en venv: **hecho** (tests 13/13). Mantener 3.12 como estándar.
 3. ¿`sólo_cnn` cuenta como match positivo en operación real?
 4. ¿Priorizar GUI o más hardening + unitarios del pipeline?
 
@@ -202,6 +203,17 @@ python -m pytest tests/test_integracion.py -v -s
 
 - Repo **privado**: https://github.com/critapiaa-beep/verifica-fotos
 - Rama: `main`
+- Último checkpoint: `dc27a26` (bench_real + requirements 3.12 + docs)
 - Local: `c:\Users\tapia\Documentos\red-neuronal` (incluye `verifica_fotos/`)
-- Para respaldar cambios: `git add -A && git commit -m "..." && git push`
+- Para respaldar: `git add -A && git commit -m "..." && git push`
 - Resumen de handoff: [`HANDOFF.md`](HANDOFF.md)
+
+## 15. Documentación viva (obligatorio)
+
+En **cada** cambio relevante del proyecto:
+
+1. Actualizar este archivo (`PROMPT_MAESTRO.md`): estado del plan, stack, decisiones.
+2. Añadir entrada en [`BITACORA.md`](BITACORA.md) con fecha, qué se hizo, tests y archivos.
+3. Si cambia el flujo de uso → también `README.md`.
+
+No cerrar una tarea sin dejar rastro en bitácora + prompt maestro.
