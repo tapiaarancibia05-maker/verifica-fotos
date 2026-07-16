@@ -14,6 +14,25 @@ Formato por entrada:
 
 ---
 
+## 2026-07-15 — Origen de negocio: Informe Auditoría Terreno TOA/TIGO
+
+### Qué se hizo
+- Analizado `Informe_Auditoria_Terreno_TOA_TIGO_100726.docx` (caso INC000002626965, Elecnor, Santa Rosa con Progreso).
+- Incorporado el contexto al §1 de `PROMPT_MAESTRO.md` como razón de ser del proyecto.
+
+### Hallazgo del informe (resumen)
+- Sistema TOA: fotos de mufa + remate como cierre.
+- Terreno (08/07/26): **sin mufa**; cableado no conforme (bandejas sobre árbol).
+- Impacto: trazabilidad, calidad, presupuesto, control EEAA.
+
+### Relación con Verifica Fotos
+El informe documenta **evidencia vs realidad**. El app ataca un vector relacionado: **evidencia reciclada/recapturada** que permite cierres falsos sin ir a terreno. No reemplaza la auditoría física; la complementa como control preventivo/detectivo sobre el banco de fotos.
+
+### Archivos tocados
+- `PROMPT_MAESTRO.md`, `BITACORA.md`
+
+---
+
 ## 2026-07-15 — Respaldo GitHub (checkpoint post-bench)
 
 ### Qué se hizo

@@ -1,32 +1,38 @@
-# Python
+# Entornos y caches
+.venv/
+venv/
+env/
 __pycache__/
 *.py[cod]
 *$py.class
 .Python
-.venv/
-venv/
-env/
 *.egg-info/
 dist/
 build/
-
-# Tests / cache
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
+.coverage
+htmlcov/
 
-# Datos locales y modelo
-*.db
-*.faiss
-dataset_prueba/
+# Datos locales (nunca al repo)
 bench_real/
 bench_smoke/
-_tmp_dataset_smoke/
-**/bench_smoke/
 **/bench_real/
-**/_tmp_dataset_smoke/
+**/bench_smoke/
+_tmp_*/
+**/_tmp_*/
+dataset_prueba/
 ~/.verifica_fotos/
 verifica_fotos/.venv/
+
+# Artefactos generados
+*.faiss
+*.db
+*.db-journal
+resultados.csv
+metricas.txt
+histograma.png
 
 # Empaquetado
 *.spec

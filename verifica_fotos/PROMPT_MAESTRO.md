@@ -7,9 +7,41 @@
 
 ## 1. Contexto y problema
 
-Técnico de campo en telecomunicaciones. Recibe fotos de reportes de instalación y mantenimiento y debe detectar **fotos recicladas**, en especial **recapturas de pantalla** (foto de otro celular mostrando la original).
+### Origen del proyecto (caso real — julio 2026)
 
-Escenario típico: el técnico fotografía la pantalla de un compañero que tiene abierta una foto antigua del OT.
+Documento fuente: `Informe_Auditoria_Terreno_TOA_TIGO_100726.docx`  
+**Informe de Auditoría de Terreno** — O&M / Planta Externa TIGO — sistema **TOA**.
+
+| Campo | Valor |
+|-------|--------|
+| OT / Incidente | INC000002626965 |
+| Ubicación | Av. Estación Santa Rosa con Progreso |
+| EEAA | Elecnor |
+| Técnico | Rafael Antonio Muñoz Soza |
+| Revisión sistema | 06/07/26 |
+| Inspección terreno | 08/07/26 |
+| Elaborado | Sergio Briguez / Jaime Gonzalez Miño (10/07/26) |
+
+**Hallazgo:** la EEAA cerró en TOA una actividad de planta externa con fotos de **mufa instalada** y **remate/ordenamiento de cable**. En terreno **no había mufa**; el cableado estaba en bandejas sobre un árbol — instalación no conforme.
+
+**Impactos del informe (negocio):**
+- Riesgo de pago/validación de trabajos no ejecutados conforme a lo informado.
+- Pérdida de trazabilidad sistema ↔ evidencia ↔ terreno.
+- Reproceso y sobrecosto.
+- Indicadores de cierre/calidad distorsionados.
+- Debilitamiento del control sobre EEAA y de la evidencia fotográfica.
+
+**Acciones recomendadas en el informe** (entre otras): nueva evidencia georreferenciada, corregir cierre en TOA, registrar incumplimiento, escalamiento a Administración de Contrato, seguimiento de reincidencias.
+
+### Problema técnico que ataca Verifica Fotos
+
+Además del caso “trabajo no hecho”, en operaciones es frecuente que técnicos **reciclen fotos viejas** o hagan **recapturas de pantalla** (foto del celular de otro mostrando una foto antigua del OT) para cerrar actividades en TOA.
+
+Verifica Fotos ayuda a detectar **evidencia fotográfica reciclada / no original** antes de validar el cierre, reforzando la trazabilidad y el control sobre EEAA — alineado con el foco del informe: *“asegurar calidad, cumplimiento y correcto uso de recursos”*.
+
+**Alcance del informe de auditoría (importante):** el documento **no** describe el método interno de detección; solo evidencia sistema vs terreno. Verifica Fotos es la herramienta operativa/técnica para prevenir y auditar reciclaje de fotos a escala.
+
+Escenario típico a detectar: el técnico fotografía la pantalla de un compañero que tiene abierta una foto antigua del OT.
 
 ## 2. Objetivo del producto
 
