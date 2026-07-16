@@ -14,6 +14,19 @@ Formato por entrada:
 
 ---
 
+## 2026-07-15 — Convención "Guarda todo"
+
+### Qué se hizo
+- Definido protocolo: al decir **"Guarda todo"** → actualizar bitácora + prompt maestro → commit → **push** a GitHub.
+- Regla Cursor: `.cursor/rules/guarda-todo.mdc` (`alwaysApply: true`).
+- Documentado en `PROMPT_MAESTRO.md` §15.
+
+### Diferencia vs commits de bloque
+- En un bloque (ej. "no hagas push todavía") se puede dejar commits locales.
+- **"Guarda todo"** siempre publica en remoto.
+
+---
+
 ## 2026-07-15 — Bloque 3: higiene + tests comparador + bench listo
 
 ### Qué se hizo

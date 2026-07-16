@@ -249,4 +249,13 @@ En **cada** cambio relevante del proyecto:
 2. Añadir entrada en [`BITACORA.md`](BITACORA.md) con fecha, qué se hizo, tests y archivos.
 3. Si cambia el flujo de uso → también `README.md`.
 
+### Comando "Guarda todo"
+
+Cuando el usuario diga **"Guarda todo"**, el agente debe:
+
+1. Actualizar `PROMPT_MAESTRO.md` + `BITACORA.md` (y README si aplica).
+2. Commit de todo lo relevante.
+3. **`git push`** a https://github.com/critapiaa-beep/verifica-fotos
+4. Confirmar commit + estado limpio.
+
 No cerrar una tarea sin dejar rastro en bitácora + prompt maestro.

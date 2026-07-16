@@ -1,0 +1,25 @@
+---
+description: Al decir "Guarda todo" — docs + commit + push a GitHub
+alwaysApply: true
+---
+
+# Comando del usuario: "Guarda todo"
+
+Cuando el usuario diga **"Guarda todo"** (o equivalente claro: "guarda y sube", "respaldo completo"), ejecutar **siempre** este protocolo completo:
+
+1. **Documentación viva**
+   - Actualizar [`PROMPT_MAESTRO.md`](PROMPT_MAESTRO.md): estado del plan, decisiones, pendientes, última fecha/commit.
+   - Añadir entrada en [`BITACORA.md`](BITACORA.md) con lo hecho en la sesión / desde el último guardado.
+   - Actualizar `README.md` solo si cambió el flujo de uso.
+
+2. **Respaldo Git + GitHub**
+   - `git status` / `git diff` / `git log` (revisar qué va al commit).
+   - Añadir archivos relevantes (no secretos, no datos locales ignorados).
+   - `git commit` con mensaje claro.
+   - **`git push`** a `origin` (a diferencia de un commit intermedio de bloque, aquí SÍ se publica).
+   - Confirmar `git status` limpio y rama al día con remoto.
+
+3. **Confirmación al usuario**
+   - URL del repo, hash del commit y resumen breve de qué se respaldó.
+
+No dar por hecho "Guarda todo" sin push exitoso y sin bitácora + prompt maestro actualizados.
