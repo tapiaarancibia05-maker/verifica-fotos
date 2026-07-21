@@ -1,7 +1,7 @@
 # Prompt maestro — Verifica Fotos (híbrido pHash + CLIP)
 
 > Documento vivo. Actualizar en **cada cambio** junto con `BITACORA.md`.
-> Última actualización: 2026-07-20 (Guarda todo: ORB BD OK; carpeta BD2 lista)
+> Última actualización: 2026-07-20 (Guarda todo: INFORME_CLIENTE.md/pdf + INFORME_TECNICO_HANDOFF.md)
 
 ---
 
@@ -88,6 +88,8 @@ verifica_fotos/
 ├── README.md
 ├── PROMPT_MAESTRO.md            # Este documento
 ├── BITACORA.md                  # Historial de trabajo
+├── INFORME_CLIENTE.md / .pdf    # Avance simple para cliente
+├── INFORME_TECNICO_HANDOFF.md   # Handoff técnico (bloques 4–6 + BD)
 ├── pytest.ini
 ├── core/
 │   ├── modelos.py               # Dataclasses y constantes
@@ -245,11 +247,11 @@ python -m pytest tests/test_integracion.py -v -s
 
 - Repo **privado**: https://github.com/critapiaa-beep/verifica-fotos
 - Rama: `main`
-- Último checkpoint: ver `git log -1` tras "Guarda todo" 2026-07-20
+- Último checkpoint: ver `git log -1` tras "Guarda todo" 2026-07-20 (informes cliente/técnico)
 - Local: `c:\Users\tapia\Documentos\red-neuronal` (incluye `verifica_fotos/`)
 - Datos de campo: `verifica_fotos/bench_real/{archivo_base,recapturas,originales_nuevas,BD,BD2}/` (local, no en repo)
 - Para respaldar: comando usuario **"Guarda todo"** → docs + commit + push
-- Resumen de handoff: [`HANDOFF.md`](HANDOFF.md)
+- Cliente: [`INFORME_CLIENTE.md`](INFORME_CLIENTE.md) / PDF; técnico: [`INFORME_TECNICO_HANDOFF.md`](INFORME_TECNICO_HANDOFF.md)
 
 ## 15. Documentación viva (obligatorio)
 

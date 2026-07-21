@@ -14,6 +14,19 @@ Formato por entrada:
 
 ---
 
+## 2026-07-20 — Guarda todo: informes cliente + técnico
+
+### Qué se hizo
+- Creado `INFORME_TECNICO_HANDOFF.md` (handoff técnico bloques 4–6 + BD).
+- Creado `INFORME_CLIENTE.md` + `INFORME_CLIENTE.pdf` (avance simple para mostrar al cliente).
+- Documentación viva actualizada; commit + push ("Guarda todo").
+
+### Pendiente inmediato
+- Usuario: fotos en `bench_real/BD2/`.
+- Decidir integración ORB / GUI.
+
+---
+
 ## 2026-07-20 — Guarda todo + carpeta BD2
 
 ### Qué se hizo
