@@ -24,3 +24,9 @@ pytest-cov==6.0.0
 # ── Opcional (solo para bench_real.py) ────────────────────
 # En Python 3.12: matplotlib==3.9.2. En 3.14 puede hacer falta una versión más nueva (wheel).
 matplotlib==3.9.2
+
+# ── Experimentos bloque 4 (rectificación) ─────────────────
+opencv-python-headless==4.10.0.84
+
+# ── Reportes experimentos ─────────────────────────────────
+openpyxl==3.1.5

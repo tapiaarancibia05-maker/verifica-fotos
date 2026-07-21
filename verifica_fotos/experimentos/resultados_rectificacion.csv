@@ -1,0 +1,12 @@
+﻿recaptura,original,confianza_par,deteccion,phash_antes,phash_despues,crop_res_matches,crop_res_dist_sum,crop_res_ok,cos_orig_antes,cos_orig_despues,cos_mejor_no_antes,cos_mejor_no_despues,sep_antes,sep_despues,mejor_no_antes,mejor_no_despues,detectable_antes,detectable_despues,imagen_rectificada
+IMG_2945.HEIC,20260720_182659.jpg,alta,sin_deteccion,32,32,0,0,False,0.7823,0.7823,0.8814,0.8814,-0.0991,-0.0991,20260720_181252.jpg,20260720_181252.jpg,False,False,.exp_rectificadas\IMG_2945_rect.jpg
+IMG_2946.HEIC,20260720_182606.jpg,alta,sin_deteccion,34,34,0,0,False,0.8536,0.8536,0.834,0.834,0.0195,0.0195,20260720_180912.jpg,20260720_180912.jpg,True,True,.exp_rectificadas\IMG_2946_rect.jpg
+IMG_2947.HEIC,20260720_181547.jpg,media,sin_deteccion,34,34,0,0,False,0.9105,0.9105,0.8998,0.8998,0.0107,0.0107,20260720_181546.jpg,20260720_181546.jpg,True,True,.exp_rectificadas\IMG_2947_rect.jpg
+IMG_2948.HEIC,20260720_181126.jpg,media,sin_deteccion,36,36,0,0,False,0.8775,0.8775,0.8955,0.8955,-0.018,-0.018,20260720_181117.jpg,20260720_181117.jpg,True,True,.exp_rectificadas\IMG_2948_rect.jpg
+IMG_2949.HEIC,20260720_181056.jpg,alta,sin_deteccion,22,22,0,0,False,0.905,0.905,0.8757,0.8757,0.0293,0.0293,20260720_181117.jpg,20260720_181117.jpg,True,True,.exp_rectificadas\IMG_2949_rect.jpg
+IMG_2950.HEIC,20260720_180912.jpg,alta,sin_deteccion,34,34,0,0,False,0.8761,0.8761,0.8705,0.8705,0.0056,0.0056,20260720_182650.jpg,20260720_182650.jpg,True,True,.exp_rectificadas\IMG_2950_rect.jpg
+IMG_2951.HEIC,20260720_182650.jpg,media,sin_deteccion,24,24,0,0,False,0.8671,0.8671,0.8431,0.8431,0.024,0.024,20260720_181252.jpg,20260720_181252.jpg,True,True,.exp_rectificadas\IMG_2951_rect.jpg
+IMG_2952.HEIC,20260720_180902.jpg,media,sin_deteccion,24,24,0,0,False,0.7866,0.7866,0.8762,0.8762,-0.0896,-0.0896,20260720_180834.jpg,20260720_180834.jpg,False,False,.exp_rectificadas\IMG_2952_rect.jpg
+IMG_2954.HEIC,20260720_180834.jpg,alta,sin_deteccion,34,34,0,0,False,0.8274,0.8274,0.8947,0.8947,-0.0673,-0.0673,20260720_180912.jpg,20260720_180912.jpg,False,False,.exp_rectificadas\IMG_2954_rect.jpg
+IMG_2955.HEIC,20260720_181102.jpg,media,sin_deteccion,34,34,0,0,False,0.7758,0.7758,0.8452,0.8452,-0.0694,-0.0694,20260720_181056.jpg,20260720_181056.jpg,False,False,.exp_rectificadas\IMG_2955_rect.jpg
+IMG_2957.HEIC,20260720_181544.jpg,media,sin_deteccion,32,32,0,0,False,0.8588,0.8588,0.8876,0.8876,-0.0288,-0.0288,20260720_181547.jpg,20260720_181547.jpg,True,True,.exp_rectificadas\IMG_2957_rect.jpg

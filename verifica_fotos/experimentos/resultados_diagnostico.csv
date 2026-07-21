@@ -1,0 +1,11 @@
+﻿etiqueta,consulta,base,matches_ratio_test,inliers,inliers_sanos,frac_area_q,frac_area_b,det_2x2,degenerado,motivo,imagen
+anomalia_910,IMG_2952.HEIC,20260720_180834.jpg,997,910,910,0.5868,0.344,0.1722,False,ok,experimentos/matches_visual/anomalia_910_IMG_2952_vs_180834.jpg
+anomalia_484,IMG_2955.HEIC,20260720_181252.jpg,576,484,484,0.4219,0.2882,0.4091,False,ok,experimentos/matches_visual/anomalia_484_IMG_2955_vs_181252.jpg
+anomalia_399,IMG_2949.HEIC,20260720_181102.jpg,431,399,399,0.8837,0.3948,0.2203,False,ok,experimentos/matches_visual/anomalia_399_IMG_2949_vs_181102.jpg
+anomalia_305,IMG_2945.HEIC,20260720_181544.jpg,361,305,305,0.5742,0.2101,0.2077,False,ok,experimentos/matches_visual/anomalia_305_IMG_2945_vs_181544.jpg
+anomalia_252,IMG_2951.HEIC,20260720_180902.jpg,290,252,252,0.6267,0.2478,0.2844,False,ok,experimentos/matches_visual/anomalia_252_IMG_2951_vs_180902.jpg
+tp,IMG_2947.HEIC,20260720_181547.jpg,565,479,479,0.6908,0.3293,0.2655,False,ok,experimentos/matches_visual/tp_IMG_2947_vs_181547.jpg
+tp,IMG_2948.HEIC,20260720_181126.jpg,250,207,0,0.452,0.1806,0.2245,True,"dispersion(frac_q=0.452,frac_b=0.181<0.2)",experimentos/matches_visual/tp_IMG_2948_vs_181126.jpg
+tp,IMG_2950.HEIC,20260720_180912.jpg,347,266,266,0.4316,0.2084,0.239,False,ok,experimentos/matches_visual/tp_IMG_2950_vs_180912.jpg
+tp,IMG_2957.HEIC,20260720_181544.jpg,779,702,702,0.9644,0.4807,0.259,False,ok,experimentos/matches_visual/tp_IMG_2957_vs_181544.jpg
+border_59,IMG_2954.HEIC,20260720_180819.jpg,77,59,0,0.3022,0.1122,0.2658,True,"dispersion(frac_q=0.302,frac_b=0.112<0.2)",experimentos/matches_visual/border_59_IMG_2954_vs_180819.jpg

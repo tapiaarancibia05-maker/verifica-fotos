@@ -1,7 +1,7 @@
 # Prompt maestro — Verifica Fotos (híbrido pHash + CLIP)
 
 > Documento vivo. Actualizar en **cada cambio** junto con `BITACORA.md`.
-> Última actualización: 2026-07-16 (carpetas `bench_real/` listas)
+> Última actualización: 2026-07-20 (Guarda todo: ORB BD OK; carpeta BD2 lista)
 
 ---
 
@@ -82,6 +82,8 @@ Fuente de verdad: `requirements.txt` (2026-07-15).
 verifica_fotos/
 ├── main.py                      # Entry (stub hasta GUI)
 ├── bench_real.py                # Bench fotos reales (operativo)
+├── experimentos/                # Bloques 4–6 + BD matching (no producción aún)
+├── bench_real/                  # LOCAL (gitignored): archivo_base, recapturas, BD, BD2, …
 ├── requirements.txt
 ├── README.md
 ├── PROMPT_MAESTRO.md            # Este documento
@@ -202,8 +204,13 @@ python -m pytest tests/test_integracion.py -v -s
 | 5 | indice_vectorial | HECHO (unitarios formales pendientes) |
 | 6 | comparador + reglas | HECHO + unitarios 3 escenarios |
 | 6b | indexador + test integración | HECHO |
-| 6c | bench_real.py (fotos campo) | HECHO (herramienta; datos reales pendientes) |
+| 6c | bench_real.py (fotos campo) | HECHO (herramienta + set real corrió) |
 | 6d | Bloque 3 higiene + tests comparador | HECHO |
+| 6e | Bloque 4 experimentos (rectif / margen) | HECHO — **no integrar aún** |
+| 6f | Bloque 5 features locales + dedup base | HECHO — ORB≥15 **100% recall, FP=0** (GT final) |
+| 6g | Bloque 6 pipeline CLIP→ORB | HECHO — techo 72.7%@k=10 (cobertura CLIP); brute ORB sigue 100% |
+| 6h | Prueba BD montón único (ORB all-pairs) | HECHO — 34 matches / 11 clusters / 11/11 GT; usuario validó |
+| 6i | Carpeta `bench_real/BD2/` para 2º set | HECHO (vacía; pendiente fotos del usuario) |
 | 7 | UI stub 3 tabs | PENDIENTE |
 | 8 | Tab Base | PENDIENTE |
 | 9 | Tab Verificar | PENDIENTE |
@@ -227,18 +234,20 @@ python -m pytest tests/test_integracion.py -v -s
 
 ## 13. Preguntas abiertas
 
-1. ¿Margen CLIP y umbrales generalizan a fotos reales de campo? → **pendiente bench con set real**.
+1. ¿Margen CLIP y umbrales generalizan a fotos reales de campo? → **No con set actual** (recall 0%; FP ~40%). Experimentos rectif/margen no resuelven.
 2. Python 3.12 en venv: **hecho** (tests 13/13). Mantener 3.12 como estándar.
 3. ¿`sólo_cnn` cuenta como match positivo en operación real?
-4. ¿Priorizar GUI o más hardening + unitarios del pipeline?
+4. ¿Priorizar GUI, integrar ORB a `core/`, o más sets en `BD2/`?
+5. **Señal ganadora actual:** ORB+RANSAC (inliers≥15) all-pairs sobre montón BD: 34 matches validados por usuario; CLIP solo no alcanza. Pipeline CLIP→ORB limitado por cobertura (~82%@k=10).
+6. `bench_real/BD2/` creada para segundo lote de fotos (pendiente usuario).
 
 ## 14. Respaldo GitHub
 
 - Repo **privado**: https://github.com/critapiaa-beep/verifica-fotos
 - Rama: `main`
-- Último checkpoint: `cfb348b` + docs bench_real 2026-07-16
+- Último checkpoint: ver `git log -1` tras "Guarda todo" 2026-07-20
 - Local: `c:\Users\tapia\Documentos\red-neuronal` (incluye `verifica_fotos/`)
-- Datos de campo: `verifica_fotos/bench_real/{archivo_base,recapturas,originales_nuevas}/` (local, no en repo)
+- Datos de campo: `verifica_fotos/bench_real/{archivo_base,recapturas,originales_nuevas,BD,BD2}/` (local, no en repo)
 - Para respaldar: comando usuario **"Guarda todo"** → docs + commit + push
 - Resumen de handoff: [`HANDOFF.md`](HANDOFF.md)
 

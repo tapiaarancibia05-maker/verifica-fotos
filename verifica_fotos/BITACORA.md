@@ -14,6 +14,224 @@ Formato por entrada:
 
 ---
 
+## 2026-07-20 — Guarda todo + carpeta BD2
+
+### Qué se hizo
+- Creada `bench_real/BD2/` (vacía, gitignored) para el próximo lote de fotos de prueba.
+- Usuario validó matches de BD: los 34 pares OK (incl. 2945↔2957).
+- Documentación viva actualizada; commit + push ("Guarda todo").
+
+### Estado técnico consolidado
+- ORB all-pairs sobre montón único funciona bien en este set.
+- CLIP solo / CLIP→ORB no alcanzan el techo ORB (cobertura).
+- `core/comparador.py` default aún sin ORB integrado.
+
+### Pendiente inmediato
+- Usuario: copiar 2º grupo de fotos a `bench_real/BD2/`.
+- Luego: `python experimentos/exp_bd_matches.py` adaptado a BD2 (o parámetro carpeta).
+- Decidir integración ORB en producción / GUI.
+
+---
+
+## 2026-07-20 — Prueba operacional: carpeta BD (montón único)
+
+- `bench_real/BD/`: 39 fotos mezcladas (28 JPG + 11 HEIC), sin etiquetas.
+- `experimentos/exp_bd_matches.py`: ORB all-pairs, umbral ≥15.
+- **34 pares** match; **11 clusters**; **11/11** pares de `pares.csv` recuperados.
+- ~68 s (741 cmp, ~92 ms/cmp).
+- Salidas: `resultados_bd_matches.csv`, `resumen_bd_matches.md`
+
+---
+
+## 2026-07-20 — Bloque 6: pipeline CLIP→ORB
+
+### Resultado
+| Config | Recall | FP |
+|--------|--------|-----|
+| (a) CLIP solo | 0% | 50% |
+| (b) ORB brute @≥15 | **100%** | **0%** |
+| (c) CLIP top-10 → ORB @≥15 | **72.7%** | **0%** |
+
+- Cobertura CLIP: k=3/5 **63.6%**, k=10 **81.8%**. pHash-amplio no ayuda.
+- Fuera de top-10: IMG_2946, IMG_2951.
+- Criterio pipeline ≥90%: **NO** (techo = cobertura CLIP).
+- Lectura: no integrar CLIP→ORB aún; ORB brute sí es viable con base chica; hay que mejorar retrieval de candidatos.
+
+### Archivos
+- `experimentos/exp_pipeline_candidatos.py`, `resultados_pipeline.csv`, `resumen_pipeline.md`
+
+---
+
+## 2026-07-20 — GT final: 2946→183135 → ORB 100%/FP0
+
+- Confirmado usuario: IMG_2946 = `20260720_183135.jpg` (no 182606).
+- Quitado `183135` de `originales_nuevas` (duplicado; queda en `archivo_base`).
+- **ORB @ inliers≥15: recall 100% (11/11), FP=0/4.** SIFT top1 también 11/11 pero FP altos en nuevas.
+
+---
+
+## 2026-07-20 — Corrección GT: 2954→180819 (distinta de 2952→180834)
+
+- Usuario: 2954 ≠ 2952; pares reales 2954↔180819 y 2952↔180834.
+- Re-corrida features: **ORB≥15 → recall 90.9% (10/11), FP=0**. Único FN: IMG_2946.
+
+---
+
+## 2026-07-20 — Bloque 5b+: pares.csv corregido por visual matches
+
+### Corrección GT (usuario confirmó visualmente matches_visual/)
+| Recaptura | Antes | Ahora |
+|-----------|-------|-------|
+| IMG_2945 | 182659 | **181544** |
+| IMG_2949 | 181056 | **181102** |
+| IMG_2951 | 182628 | **180902** |
+| IMG_2952 | 180902 | **180834** |
+| IMG_2955 | 181102 | **181252** |
+
+2954 se dejó en 180834 (misma escena que 2952); border↔180819 sigue siendo DEGEN, no se cambió.
+
+### Re-corrida features
+- **ORB @ inliers≥15: recall 81.8% (9/11), FP=0/5 → criterio éxito CUMPLIDO**
+- SIFT: mismo recall top1 pero FP altos en nuevas
+- FN: 2946, 2954
+- Lectura: justifica pipeline candidatos → verificador geométrico
+
+---
+
+## 2026-07-20 — Bloque 5b: diagnóstico anomalías inliers
+
+### Qué se hizo
+- `experimentos/exp_diagnostico_matches.py`
+- Visuales solo-inliers en `experimentos/matches_visual/` (10 casos)
+- CSV: `resultados_diagnostico.csv`, `resultados_features_sanos.csv`
+- MD: `resumen_diagnostico.md`
+- **`pares.csv` no modificado** (usuario corrige mirando visuals)
+
+### Hallazgo clave
+Las 5 anomalías (910/484/399/305/252) pasan anti-degeneración (dispersión + det H OK). Visualmente los matches conectan estructuras reales (cables/mufas), no cielo caótico → **probable error de etiquetado o misma escena**, no homografía degenerada.
+
+| Caso | inl | sanos | degen? |
+|------|-----|-------|--------|
+| 2952↔180834 | 910 | 910 | NO |
+| 2955↔181252 | 484 | 484 | NO |
+| 2949↔181102 | 399 | 399 | NO |
+| 2945↔181544 | 305 | 305 | NO |
+| 2951↔180902 | 252 | 252 | NO |
+| TP 2947/2950/2957 | altos | altos | NO |
+| TP 2948 | 207 | 0 | SI (frac_b=0.18&lt;0.2) |
+| border 2954↔180819 | 59 | 0 | SI (frac_b baja) |
+
+### Curva sanos (SIFT)
+- Raw: recall 36.4%, FP 80–100%
+- Sanos: recall **27.3%** (3/11), FP **0%** @≥15 (pierde TP 2948 por umbral de dispersión estricto)
+
+### Pendiente usuario
+Revisar `matches_visual/anomalia_*.jpg` y corregir `pares.csv` donde corresponda.
+
+---
+
+## 2026-07-20 — Bloque 5: SIFT/ORB+RANSAC + dedup base
+
+### Qué se hizo
+- `experimentos/exp_features_locales.py` (sin CLIP/torch; CLAHE + SIFT/ORB + Lowe 0.75 + RANSAC).
+- `experimentos/exp_dedup_base.py` → `clusters_base.csv`.
+- Salidas: `resultados_features.csv`, `resumen_features.md`.
+
+### Dedup
+- 23 fotos → **22 clusters**; único multi: `181544`↔`181547` (pHash≤10).
+
+### Features — resultado clave
+| Detector | Mejor umbral (FP=0 priorizado) | Recall | FP |
+|----------|--------------------------------|--------|-----|
+| ORB | ≥15 | **36.4%** (4/11) | **0/5** |
+| SIFT | — | 36.4% top1 OK | FP altos (80–100%) |
+
+Éxitos fuertes (sep≫0): 2947, 2948, 2950, 2957. Fallos: verdadero con 0–26 inliers y falso con cientos.
+
+### Criterio éxito (≥70% recall, FP=0)
+**NO alcanzado.**
+
+### Lectura
+Señal útil como verificador parcial (casi binaria cuando hay match), insuficiente sola como ranker. No integrar aún a `comparador` default. Siguiente: OCR TOA o pipeline candidatos→verificador medido explícitamente.
+
+### Tiempos
+- SIFT ~134 ms/cmp mediana; ORB ~93 ms/cmp.
+
+### Archivos
+- `experimentos/exp_features_locales.py`, `exp_dedup_base.py`, CSVs/MD, `PROMPT_MAESTRO.md`, `BITACORA.md`
+
+---
+
+## 2026-07-20 — Informe handoff Bloque 4 guardado en repo
+
+- Creado `INFORME_BLOQUE4_HANDOFF.md` (informe autocontenido para pegar a otro agente / Claude).
+
+---
+
+## 2026-07-20 — Revisión pares media + acierto hermano en experimentos
+
+### Qué se hizo
+- Revisión visual de las 6 filas `confianza=media` en `bench_real/pares.csv`.
+- **Única corrección:** `IMG_2951.HEIC` → `20260720_182628.jpg` (antes 182650; CLIP y sospecha del usuario apuntaban mal).
+- Resto medias **confirmadas:** 2947→181547, 2948→181126, 2952→180902, 2955→181102, 2957→181544.
+- Grupo escalera-roja: `181544`↔`181547` pHash=**8** (hermanos reales); `181546` más lejana (28–32).
+- Métrica nueva: acierto si top1 = original **o** casi-duplicado (pHash≤10 o cos≥0.97) — `experimentos/_util.es_acierto_hermano` + tablas en `exp_combinacion.py`.
+
+### Tabla 4 (pares corregidos)
+| config | recall det. | top1 hermano | TP_op (pos+hermano) | FP |
+|--------|-------------|--------------|---------------------|-----|
+| actual | 0% | 45.5% (5/11) | 0% | 40% |
+| rectif | 0% | 45.5% | 0% | 40% |
+| margen | 9.1% | 45.5% | 9.1% (IMG_2957) | 40% |
+| ambos | 9.1% | 45.5% | 9.1% | 40% |
+
+### Lectura
+- CLIP top1 acierta el grupo correcto ~45% (exacto+hermano); el resto son confusiones poste/mufa (causa B).
+- Detección por umbrales sigue ~0%: el fallo no es solo el mapeo del par.
+- Rectificación sigue 0/11. No integrar aún.
+
+### Archivos
+- `bench_real/pares.csv`, `experimentos/_util.py`, `experimentos/exp_combinacion.py`, docs
+
+---
+
+## 2026-07-20 — Bloque 4: experimentos rectificación + margen (pares reales)
+
+### Qué se hizo
+- Guardado `bench_real/pares.csv` (11 pares ground-truth del usuario: HEIC ↔ JPG).
+- Añadido `opencv-python-headless` y carpeta `experimentos/`:
+  - `exp_rectificacion.py` → `resultados_rectificacion.csv`
+  - `exp_margen_robusto.py` → `resultados_margen.csv`
+  - `exp_combinacion.py` → `resultados_combinacion.csv`
+- **Sin cambiar** el comportamiento default de `core/comparador.py`.
+
+### Resultados (tabla 4 configs)
+| config | recall | prec | FP |
+|--------|--------|------|-----|
+| (a) actual | 0.0% | 0.0% | 40% (TP 0/11, FP 2/5) |
+| (b) solo rectificación | 0.0% | 0.0% | 40% |
+| (c) solo margen robusto | 9.1% | 33.3% | 40% (TP 1/11 = IMG_2957) |
+| (d) ambos | 9.1% | 33.3% | 40% |
+
+### Hallazgos
+- **Rectificación 0/11:** las HEIC llenan el frame (4032×3024); no hay bisel de pantalla; densidad de bordes Canny casi nula en nocturnas. Fallback = imagen original → métricas idénticas.
+- **crop_resistant_hash:** 0/11 matches.
+- **Margen robusto:** solo 1 recaptura pasa a `sólo_cnn`; no corrige los 2 FP de originales nuevas.
+- Problema de fondo intacto: casi-duplicados en base + cosenos CLIP solapados (recaps ~0.85–0.91; nuevas también altas) + márgenes 1º–2º ~0.003–0.029.
+
+### Decisión
+- **No integrar** rectificación ni margen robusto al comparador de producción todavía.
+- Siguiente vía prioritaria: OCR overlay TOA / features locales / desduplicar base antes de calibrar umbrales.
+
+### Archivos tocados
+- `requirements.txt`, `experimentos/*`, `bench_real/pares.csv` (gitignored datos), `PROMPT_MAESTRO.md`, `BITACORA.md`
+
+### Pendiente inmediato
+- Decidir siguiente experimento (OCR TOA vs ORB/SIFT vs clustering de casi-duplicados).
+- No tocar umbrales de producción hasta tener señal más separadora.
+
+---
+
 ## 2026-07-16 — Carpetas bench_real listas para fotos de campo
 
 ### Qué se hizo

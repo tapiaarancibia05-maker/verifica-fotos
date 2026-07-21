@@ -33,6 +33,10 @@ verifica_fotos/.venv/
 resultados.csv
 metricas.txt
 histograma.png
+**/experimentos/matches_visual/
+**/experimentos/__pycache__/
+**/experimentos/~$*
+~$*
 
 # Empaquetado
 *.spec
