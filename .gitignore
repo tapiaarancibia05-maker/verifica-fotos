@@ -26,6 +26,14 @@ dataset_prueba/
 ~/.verifica_fotos/
 verifica_fotos/.venv/
 
+# Respaldos fotográficos descargados de TOA: fotos reales de clientes
+OneDrive_*/
+respaldo*Fotograficos*/
+respaldo*fotograficos*/
+
+# Salidas de auditoría: contienen coordenadas GPS y números de OT reales
+**/experimentos/auditoria_ots/
+
 # Artefactos generados
 *.faiss
 *.db
@@ -35,6 +43,7 @@ metricas.txt
 histograma.png
 **/experimentos/matches_visual/
 **/experimentos/__pycache__/
+**/experimentos/.cache_recaptura.npz
 **/experimentos/~$*
 ~$*
 
