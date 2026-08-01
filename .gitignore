@@ -33,6 +33,13 @@ respaldo*fotograficos*/
 
 # Salidas de auditoría: contienen coordenadas GPS y números de OT reales
 **/experimentos/auditoria_ots/
+**/experimentos/resultados_marco_pantalla.csv
+
+# Informes con fotografías de campo y coordenadas. El generador sí se versiona
+# (experimentos/generar_informe_pdf.py), así que el PDF se reconstruye cuando
+# se necesite en vez de arrastrarlo en el historial.
+INFORME_JEFATURA_*.pdf
+**/INFORME_JEFATURA_*.pdf
 
 # Artefactos generados
 *.faiss
